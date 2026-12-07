@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { TourItem, Currency, ServiceCategory } from '../types';
 import { TOURS_DATA, formatPrice } from '../data/luxorData';
 import { Clock, MapPin, Star, Check, Sparkles, ChevronDown, ChevronUp, Box, Camera } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BalloonSunriseVisual, KarnakPillarsVisual, FeluccaSunsetVisual } from './visuals/LuxorVisuals';
 import { useI18n } from '../i18n/I18nContext';
-import { ArTemplePreviewModal } from './ArTemplePreviewModal';
+// SPEED: the AR modal pulls in three.js (~600 kB) — load it only when the user opens it.
+const ArTemplePreviewModal = lazy(() => import('./ArTemplePreviewModal').then((m) => ({ default: m.ArTemplePreviewModal })));
 import { TourCardSkeleton } from './common/SkeletonCards';
 import { TourCardSlideshow } from './TourCardSlideshow';
 
@@ -273,12 +274,14 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
       </div>
 
       {/* Augmented Reality Temple & Monument Preview Modal */}
+      <Suspense fallback={null}>
       <ArTemplePreviewModal
         isOpen={!!activeArTour}
         tour={activeArTour}
         onClose={() => setActiveArTour(null)}
         onBookTour={onBookTour}
       />
+      </Suspense>
     </section>
   );
 };

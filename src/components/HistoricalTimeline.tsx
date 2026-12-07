@@ -182,7 +182,7 @@ const TIMELINE_DATA: TimelineMilestone[] = [
     yearBCE: '1922 CE',
     eraCode: 'modern',
     eraLabel: 'Modern Era — The Global Rediscovery',
-    landmark: 'Carter’s KV62 Discovery & Luxor VIP Heritage',
+    landmark: 'Carter’s KV62 Discovery & GO VOYAGO Heritage',
     ruler: 'Howard Carter & Lord Carnarvon',
     bank: 'West Bank',
     badgeTitle: 'The Century of Modern Wonder',

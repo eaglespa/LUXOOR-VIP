@@ -668,6 +668,7 @@ export const LightboxGalleryModal: React.FC<LightboxGalleryModalProps> = ({
                     alt={img.caption}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     loading="lazy"
+                      decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
                   <div className="absolute top-2 start-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-[#D6AD60] border border-white/10">
@@ -1294,6 +1295,7 @@ export const LightboxGalleryModal: React.FC<LightboxGalleryModalProps> = ({
                     style={{ filter: activeFilterObj.cssFilter, transition: 'filter 0.4s ease' }}
                     className="w-full h-full object-cover"
                     loading="lazy"
+                      decoding="async"
                   />
                   {idx === currentIndex && (
                     <div className="absolute inset-0 bg-[#D6AD60]/10 pointer-events-none" />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Currency, ServiceCategory } from '../types';
 import { formatPrice } from '../data/luxorData';
 import {
@@ -29,7 +29,8 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence, Variants } from 'motion/react';
 import { useI18n } from '../i18n/I18nContext';
-import { LuxorVideoModal } from './LuxorVideoModal';
+// SPEED: the 4K film modal (YouTube embeds) loads only when the user opens it.
+const LuxorVideoModal = lazy(() => import('./LuxorVideoModal').then((m) => ({ default: m.LuxorVideoModal })));
 import { ambientSound } from '../utils/ambientAudio';
 
 interface VideoScene {
@@ -203,12 +204,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const activeScene = VIDEO_SCENES[currentSceneIndex];
 
-  // Preload all hero images on mount so transitions are instant and butter-smooth
+  // Preload the first two hero images on mount so the first transitions are
+  // instant. The remaining slideshow posters load after the page is idle,
+  // instead of all 8 competing with the first paint.
   useEffect(() => {
-    VIDEO_SCENES.forEach((scene) => {
+    VIDEO_SCENES.slice(0, 2).forEach((scene) => {
       const img = new Image();
       img.src = scene.poster;
     });
+    const timer = window.setTimeout(() => {
+      VIDEO_SCENES.slice(2).forEach((scene) => {
+        const img = new Image();
+        img.src = scene.poster;
+      });
+    }, 4000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Auto-advance slideshow with real-time progress indicator every 4.5 seconds
@@ -282,6 +292,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             key={activeScene.id}
             src={activeScene.poster}
             alt={activeScene.label}
+            fetchPriority="high"
             initial={{ opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1.02 }}
             exit={{ opacity: 0, scale: 1.0 }}
@@ -788,6 +799,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </motion.div>
 
       {/* 4K Cinematic Luxor Film Modal */}
+      <Suspense fallback={null}>
       <LuxorVideoModal
         isOpen={isVideoModalOpen}
         onClose={() => setIsVideoModalOpen(false)}
@@ -798,6 +810,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           }
         }}
       />
+      </Suspense>
     </section>
   );
 };

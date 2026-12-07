@@ -72,6 +72,7 @@ export const TourCardSlideshow: React.FC<TourCardSlideshowProps> = ({
                   : 'opacity-0 scale-105 pointer-events-none'
               }`}
               loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
             />
           ))}
           {/* Subtle bottom gradient overlay for text readability */}
