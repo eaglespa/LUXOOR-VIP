@@ -914,7 +914,7 @@ export const ArTemplePreviewModal: React.FC<ArTemplePreviewModalProps> = ({
   const handleDownloadSnapshot = () => {
     if (!snapshotTaken) return;
     const link = document.createElement('a');
-    link.download = `luxor-vip-ar-${activeModel}-${Date.now()}.jpg`;
+    link.download = `go-voyago-ar-${activeModel}-${Date.now()}.jpg`;
     link.href = snapshotTaken;
     link.click();
   };
@@ -1302,6 +1302,7 @@ export const ArTemplePreviewModal: React.FC<ArTemplePreviewModalProps> = ({
                 <img
                   src={snapshotTaken}
                   alt="Luxor AR Snapshot"
+                  decoding="async"
                   className="w-full h-auto rounded-xl border border-stone-800 shadow"
                 />
               </div>
