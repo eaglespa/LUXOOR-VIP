@@ -1,0 +1,75 @@
+# GO VOYAGO — Full Guide
+
+> GO VOYAGO is the premier luxury travel concierge in Luxor, Egypt. Curated private temple tours, sunrise hot air balloon flights, exclusive Nile-view flats & villas, and executive private transport. Book in English or Arabic, 24/7, at https://go-voyago.vercel.app/
+
+## About GO VOYAGO
+
+GO VOYAGO is a luxury travel booking platform for Luxor, Egypt. Every experience is private and curated: licensed Egyptologist guides, fully licensed balloon operators audited by the Egyptian Civil Aviation Authority, Nile-front stays, and executive chauffeur transport. The site is available in 8 languages (English, Arabic, German, French, Spanish, Italian, Russian, Chinese) with prices in USD, GBP and other currencies. Payment options shown on the site include Visa, Mastercard, PayPal, Apple Pay, Google Pay and Stripe. The site promises secure booking, a best-price guarantee and a 24/7 VIP concierge.
+
+Contact: concierge@govoyago.vip — Phone / WhatsApp: +20 100 234 5678 — Address: Corniche El Nile, Luxor, Egypt.
+
+## Signature Tours & Experiences
+
+### Royal Sunrise Hot Air Balloon Odyssey
+Sunrise balloon flight over the Theban Necropolis and the River Nile. 3.5 hours (flight ~55 mins). Private and shared flights. From $110. Rated 4.98/5 (342 reviews). Launch site: West Bank, Luxor.
+
+### Valley of the Kings & Nefertari Tomb VIP Sanctuary
+Private Egyptologist masterclass with restricted chamber access in the Valley of the Kings and Queen Nefertari's tomb (QV66). 5 hours. From $185. Rated 4.99/5 (289 reviews). Location: West Bank Theban Necropolis.
+
+### Karnak Hypostyle & Luxor Temple Twilight Grandeur
+Karnak Great Hypostyle Hall and Luxor Temple at twilight, along the Avenue of Sphinxes. 4 hours. From $95. Rated 4.95/5 (215 reviews). Location: East Bank, Luxor City.
+
+### Private Nile Sunset Dahabiya & Gourmet Dinner
+Bespoke Nile river cruise on a traditional dahabiya with gourmet dinner and Nubian melodies. 3.5 hours. From $140. Rated 4.97/5 (178 reviews). Departure: Nile River Waterfront Pier.
+
+### Sacred Hathor at Dendera & Abydos Osiris Sanctuary
+Day excursion to the Temple of Hathor at Dendera and the Osiris Sanctuary at Abydos, home to Egypt's most intact painted ceiling. 8 hours. From $230. Rated 4.96/5 (142 reviews). Location: Qena & Sohag region, north of Luxor.
+
+## Flats & Villas
+
+### The Theban Royal Nilefront Villa
+Nile-front villa stay on the West Bank. From $320/night. Rated 4.98/5 (88 reviews).
+
+### Karnak Horizon Luxury Penthouse
+Luxury penthouse stay near Karnak. From $210/night. Rated 4.96/5 (104 reviews).
+
+### Al-Qurna Heritage Dome Villa
+Heritage dome villa built in Nubian and Upper Egyptian style, 400 metres from the Nile ferry crossing. From $165/night. Rated 4.94/5 (72 reviews).
+
+### Nefertari Nileview Executive Apartment
+Executive apartment with Nile view. From $140/night. Rated 4.92/5 (65 reviews).
+
+## VIP Transport
+
+### Airport VIP Fast-Track & Chauffeur Transfer
+Luxor airport meet, immigration fast-track and chauffeur transfer. From $45.
+
+### Full-Day Private Chauffeur & Executive Van
+Private chauffeur and executive van for a full day. From $140.
+
+### Private Nile Speedboat & Water Taxi Charter
+Private Nile speedboat and water taxi charter. From $35.
+
+### VIP Private Theban Desert Quad & 4x4 Expedition
+Desert quad bike and 4x4 expedition on the Theban West Bank. From $65.
+
+## Extras & Add-ons
+
+- Private Egyptologist Master Guide — from $60
+- Sunrise Champagne & Caviar Basket — from $50
+- Professional 4K Video & Photo Memory Reel — from $85
+- VIP Airport Meet & Immigration Fast-Track — from $40
+
+## On-site Features
+
+- Nefertari AI Concierge: multilingual chat concierge (English and Arabic) that helps plan trips and triggers bookings.
+- Royal Points loyalty programme: earn points on bookings.
+- AR Temple View: interactive 3D AR viewer of Luxor temples.
+- 4K lightbox photo gallery with filters, cross-fade, auto-rotation and historical hot-spot pins.
+- Cinematic 4K video section, historical timeline of Luxor landmarks, interactive Nile Banks guide (East vs West Bank).
+- Custom Concierge Planner: build a bespoke itinerary and get a price estimate.
+- Customer reviews (overall 4.9/5) and FAQs, including balloon safety information.
+
+## Booking & Contact
+
+Book online at https://go-voyago.vercel.app/ — choose a tour, flat or transport, pick a date and travellers, and confirm. Email concierge@govoyago.vip or call/WhatsApp +20 100 234 5678. The concierge is available 24/7.

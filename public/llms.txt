@@ -1,0 +1,37 @@
+# GO VOYAGO
+
+> GO VOYAGO is the premier luxury travel concierge in Luxor, Egypt. Curated private temple tours, sunrise hot air balloon flights, exclusive Nile-view flats & villas, and executive private transport. Book in English or Arabic, 24/7.
+
+## About
+
+GO VOYAGO is a luxury Luxor travel booking platform. Visitors browse and book private Egyptologist-led temple tours, sunrise hot air balloon flights over the Valley of the Kings, Nile dahabiya sunset cruises, Nile-front flats and villas, and VIP chauffeur transport. The site also offers a Nefertari AI concierge, a Royal Points loyalty programme, an AR temple viewer, and a 4K photo gallery. Contact: concierge@govoyago.vip, +20 100 234 5678, Luxor, Egypt.
+
+## Tours & Experiences
+
+- [Royal Sunrise Hot Air Balloon Odyssey](https://go-voyago.vercel.app/): Sunrise balloon flight over the Theban Necropolis and the Nile, 3.5 hours, from $110. Rated 4.98/5.
+- [Valley of the Kings & Nefertari Tomb VIP Sanctuary](https://go-voyago.vercel.app/): Private Egyptologist masterclass with restricted chamber access, 5 hours, from $185. Rated 4.99/5.
+- [Karnak Hypostyle & Luxor Temple Twilight Grandeur](https://go-voyago.vercel.app/): Karnak and Luxor Temple under the stars, 4 hours, from $95. Rated 4.95/5.
+- [Private Nile Sunset Dahabiya & Gourmet Dinner](https://go-voyago.vercel.app/): Bespoke Nile river cruise with dinner, 3.5 hours, from $140. Rated 4.97/5.
+- [Sacred Hathor at Dendera & Abydos Osiris Sanctuary](https://go-voyago.vercel.app/): Day excursion to Egypt's most intact painted ceiling, 8 hours, from $230. Rated 4.96/5.
+
+## Flats & Villas
+
+- [The Theban Royal Nilefront Villa](https://go-voyago.vercel.app/): Nile-front villa stay, from $320/night.
+- [Karnak Horizon Luxury Penthouse](https://go-voyago.vercel.app/): Luxury penthouse stay, from $210/night.
+- [Al-Qurna Heritage Dome Villa](https://go-voyago.vercel.app/): Heritage dome villa on the West Bank, from $165/night.
+- [Nefertari Nileview Executive Apartment](https://go-voyago.vercel.app/): Executive apartment with Nile view, from $140/night.
+
+## VIP Transport
+
+- [Airport VIP Fast-Track & Chauffeur Transfer](https://go-voyago.vercel.app/): Luxor airport meet, fast-track and chauffeur transfer, from $45.
+- [Full-Day Private Chauffeur & Executive Van](https://go-voyago.vercel.app/): Private chauffeur for a full day, from $140.
+- [Private Nile Speedboat & Water Taxi Charter](https://go-voyago.vercel.app/): Private Nile speedboat charter, from $35.
+- [VIP Private Theban Desert Quad & 4x4 Expedition](https://go-voyago.vercel.app/): Desert quad and 4x4 expedition, from $65.
+
+## Booking & Contact
+
+- [Book on GO VOYAGO](https://go-voyago.vercel.app/): Book tours, stays and transport online, in English or Arabic.
+- [Full details](https://go-voyago.vercel.app/llms-full.txt): Full GO VOYAGO guide — every tour, stay, transport option and extra.
+- Email: concierge@govoyago.vip
+- Phone / WhatsApp: +20 100 234 5678
+- Location: Corniche El Nile, Luxor, Egypt — available 24/7
