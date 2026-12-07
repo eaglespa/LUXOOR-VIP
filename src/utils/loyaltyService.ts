@@ -179,7 +179,7 @@ export const getInitialLoyaltyData = (): LoyaltyData => {
       {
         id: 'tx-welcome-01',
         date: new Date().toISOString().split('T')[0],
-        description: 'Royal Welcome Bonus — Luxor VIP Club Initiation',
+        description: 'Royal Welcome Bonus — GO VOYAGO Royal Club Initiation',
         points: 350,
         type: 'welcome',
       },
