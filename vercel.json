@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "installCommand": "echo Skipping install, deploying prebuilt dist zip",
+  "buildCommand": "python3 -m zipfile -e go-voyago-polished-dist.zip . || unzip -o go-voyago-polished-dist.zip",
+  "outputDirectory": "dist"
+}
+
+
+
+
+
+
