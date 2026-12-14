@@ -11,22 +11,22 @@ import { HeroSection } from './components/HeroSection';
 import { FloatingConciergeWidget } from './components/FloatingConciergeWidget';
 import { CookieBanner } from './components/CookieBanner';
 import { JumpUpButton } from './components/JumpUpButton';
+import { ToursSection } from './components/ToursSection';
+import { FlatsSection } from './components/FlatsSection';
+import { TransportSection } from './components/TransportSection';
+import { InteractiveNileBanks } from './components/InteractiveNileBanks';
+import { HistoricalTimeline } from './components/HistoricalTimeline';
+import { VirtualBalloonExperience } from './components/VirtualBalloonExperience';
+import { CustomConciergePlanner } from './components/CustomConciergePlanner';
+import { TestimonialsAndFaq } from './components/TestimonialsAndFaq';
+import { PlanJourneyBox } from './components/PlanJourneyBox';
+import { Footer } from './components/Footer';
 import { TOURS_DATA, FLATS_DATA, TRANSPORT_DATA } from './data/luxorData';
 import { I18nProvider } from './i18n/I18nContext';
 import type { PolicyType } from './components/PolicyModal';
 
 // SPEED: below-fold sections + all modals are code-split with React.lazy so the
 // first paint only downloads Navbar + Hero. Each lazy chunk loads on demand.
-const ToursSection = lazy(() => import('./components/ToursSection').then((m) => ({ default: m.ToursSection })));
-const FlatsSection = lazy(() => import('./components/FlatsSection').then((m) => ({ default: m.FlatsSection })));
-const TransportSection = lazy(() => import('./components/TransportSection').then((m) => ({ default: m.TransportSection })));
-const InteractiveNileBanks = lazy(() => import('./components/InteractiveNileBanks').then((m) => ({ default: m.InteractiveNileBanks })));
-const HistoricalTimeline = lazy(() => import('./components/HistoricalTimeline').then((m) => ({ default: m.HistoricalTimeline })));
-const VirtualBalloonExperience = lazy(() => import('./components/VirtualBalloonExperience').then((m) => ({ default: m.VirtualBalloonExperience })));
-const CustomConciergePlanner = lazy(() => import('./components/CustomConciergePlanner').then((m) => ({ default: m.CustomConciergePlanner })));
-const TestimonialsAndFaq = lazy(() => import('./components/TestimonialsAndFaq').then((m) => ({ default: m.TestimonialsAndFaq })));
-const PlanJourneyBox = lazy(() => import('./components/PlanJourneyBox').then((m) => ({ default: m.PlanJourneyBox })));
-const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
 const BookingModal = lazy(() => import('./components/BookingModal').then((m) => ({ default: m.BookingModal })));
 const NefertariConcierge = lazy(() => import('./components/NefertariConcierge').then((m) => ({ default: m.NefertariConcierge })));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
@@ -224,7 +224,6 @@ function LuxorVipContent() {
         />
 
         {/* Below-fold sections are code-split: they load after the hero paints. */}
-        <Suspense fallback={<SectionFallback />}>
         {/* 01. Tours & Hot Air Balloon */}
         <ToursSection
           currentCurrency={currency}
@@ -232,8 +231,6 @@ function LuxorVipContent() {
           onOpenGallery={handleOpenGallery}
         />
 
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
         {/* 02. Flats & Nilefront Villas */}
         <FlatsSection
           currentCurrency={currency}
@@ -243,8 +240,6 @@ function LuxorVipContent() {
           onOpenGallery={handleOpenGallery}
         />
 
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
         {/* 03. VIP Tourism Transport */}
         <TransportSection
           currentCurrency={currency}
@@ -252,48 +247,35 @@ function LuxorVipContent() {
           onOpenGallery={handleOpenGallery}
         />
 
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
         {/* 04. Interactive Nile Banks Guide (East vs West) */}
         <InteractiveNileBanks />
 
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
         {/* 04.5. Interactive Historical Timeline Component */}
         <HistoricalTimeline
           onSelectLandmarkForBooking={handleSelectTimelineLandmark}
         />
 
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
         {/* 05. 360° Sunrise Balloon Flight Simulator */}
         <VirtualBalloonExperience
           onBookBalloon={handleBookBalloonDirect}
         />
 
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
         {/* 06. Custom Concierge Itinerary Planner */}
         <CustomConciergePlanner
           currentCurrency={currency}
           onOpenBookingModalWithCustom={handleCustomPlanBooking}
         />
 
-        </Suspense>
-        <Suspense fallback={<SectionFallback />}>
         {/* 07. Social Proof, Verified Reviews & FAQs */}
         <TestimonialsAndFaq />
-        </Suspense>
       </main>
 
-      <Suspense fallback={null}><PlanJourneyBox currentCurrency={currency} onQuickBook={handleQuickBook} onOpenVoiceSearch={() => setIsVoiceSearchOpen(true)} /></Suspense>
+      <PlanJourneyBox currentCurrency={currency} onQuickBook={handleQuickBook} onOpenVoiceSearch={() => setIsVoiceSearchOpen(true)} />
       {/* Footer with Legal Policies and Operational Access */}
-      <Suspense fallback={null}>
       <Footer
         onOpenPolicy={(type) => setActivePolicy(type)}
         onOpenAdmin={() => setIsAdminOpen(true)}
       />
-      </Suspense>
 
       {/* Floating 24/7 VIP Concierge Drawer (WhatsApp & Fast Booking) */}
       <FloatingConciergeWidget

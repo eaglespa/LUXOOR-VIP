@@ -233,6 +233,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       setSlideProgress(Math.min((elapsed / DURATION) * 100, 100));
 
       if (elapsed >= DURATION) {
+        const next = VIDEO_SCENES[(currentSceneIndex + 1) % VIDEO_SCENES.length];
+        const pre = new Image();
+        pre.src = next.poster;
+        if (!pre.complete) { elapsed = DURATION - STEP; return; }
         setCurrentSceneIndex((prev) => (prev + 1) % VIDEO_SCENES.length);
         elapsed = 0;
         setSlideProgress(0);
@@ -289,6 +293,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             src={activeScene.poster}
             alt={activeScene.label}
             fetchPriority="high"
+            decoding="async"
             initial={{ opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1.02 }}
             exit={{ opacity: 0, scale: 1.0 }}
