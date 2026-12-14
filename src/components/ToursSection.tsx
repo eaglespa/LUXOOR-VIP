@@ -24,8 +24,8 @@ const AR_LABELS: Record<string, string> = {
   de: 'AR 3D Ansicht',
   es: 'Vista 3D RA',
   it: 'Vista 3D AR',
-  ru: '3D AR Вид',
-  'zh-CN': 'AR 3D 视图',
+  nl: 'AR 3D-weergave',
+  pt: 'Vista 3D em RA',
 };
 
 export const ToursSection: React.FC<ToursSectionProps> = ({
@@ -65,7 +65,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
   };
 
   return (
-    <section id="tours" className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-stone-800/80">
+    <section id="tours" className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-stone-800/80">
       {/* Section Header with Scroll-Triggered Reveal */}
       <motion.div
         initial={{ opacity: 0, y: 32 }}
@@ -239,7 +239,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
               </div>
 
               {/* Card Footer: Price & Booking Action */}
-              <div className="p-6 pt-0 border-t border-stone-800/60 mt-4 flex items-center justify-between">
+              <div className="p-6 pt-5 border-t border-stone-800/60 mt-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="block text-[10px] uppercase tracking-wider text-stone-400">
                     {t.tours.passFrom}
@@ -247,7 +247,7 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
                   <span className="font-cinzel text-xl font-bold text-white">
                     {formatPrice(tour.priceUSD, currentCurrency)}
                   </span>
-                  <span className="text-[11px] text-stone-400 ml-1">{t.tours.perPerson}</span>
+                  <span className="text-[11px] text-stone-400 ms-1">{t.tours.perPerson}</span>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -274,14 +274,14 @@ export const ToursSection: React.FC<ToursSectionProps> = ({
       </div>
 
       {/* Augmented Reality Temple & Monument Preview Modal */}
-      <Suspense fallback={null}>
+      {activeArTour && <Suspense fallback={null}>
       <ArTemplePreviewModal
         isOpen={!!activeArTour}
         tour={activeArTour}
         onClose={() => setActiveArTour(null)}
         onBookTour={onBookTour}
       />
-      </Suspense>
+      </Suspense>}
     </section>
   );
 };

@@ -3,9 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Currency, ServiceCategory, TourItem, FlatItem, TransportItem } from './types';
 import { Navbar } from './components/Navbar';
+import { IntroSplash } from './components/IntroSplash';
 import { HeroSection } from './components/HeroSection';
 import { FloatingConciergeWidget } from './components/FloatingConciergeWidget';
 import { CookieBanner } from './components/CookieBanner';
@@ -24,6 +25,7 @@ const HistoricalTimeline = lazy(() => import('./components/HistoricalTimeline').
 const VirtualBalloonExperience = lazy(() => import('./components/VirtualBalloonExperience').then((m) => ({ default: m.VirtualBalloonExperience })));
 const CustomConciergePlanner = lazy(() => import('./components/CustomConciergePlanner').then((m) => ({ default: m.CustomConciergePlanner })));
 const TestimonialsAndFaq = lazy(() => import('./components/TestimonialsAndFaq').then((m) => ({ default: m.TestimonialsAndFaq })));
+const PlanJourneyBox = lazy(() => import('./components/PlanJourneyBox').then((m) => ({ default: m.PlanJourneyBox })));
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
 const BookingModal = lazy(() => import('./components/BookingModal').then((m) => ({ default: m.BookingModal })));
 const NefertariConcierge = lazy(() => import('./components/NefertariConcierge').then((m) => ({ default: m.NefertariConcierge })));
@@ -40,7 +42,7 @@ function SectionFallback() {
 }
 
 function LuxorVipContent() {
-  const [currency, setCurrency] = useState<Currency>('USD');
+  const [currency, setCurrency] = useState<Currency>('EUR');
   const [isBookingOpen, setIsBookingOpen] = useState<boolean>(false);
   const [bookingCategory, setBookingCategory] = useState<ServiceCategory>('tours');
   const [selectedItem, setSelectedItem] = useState<TourItem | FlatItem | TransportItem | null>(null);
@@ -59,6 +61,36 @@ function LuxorVipContent() {
     item: TourItem | FlatItem | TransportItem;
     category: ServiceCategory;
   } | null>(null);
+
+
+  // Scroll-triggered fade-up + stagger for below-hero sections and cards.
+  // Respects reduced motion; lazy sections are picked up via MutationObserver.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      }),
+      { threshold: 0, rootMargin: '240px 0px 240px 0px' },
+    );
+    const tag = () => {
+      document.querySelectorAll<HTMLElement>('main section:not(:first-of-type), .luxor-card-hover')
+        .forEach((el, i) => {
+          if (el.dataset.reveal) return;
+          el.dataset.reveal = '1';
+          el.classList.add('reveal');
+          if (el.classList.contains('luxor-card-hover'))
+            el.style.setProperty('--reveal-delay', `${(i % 4) * 90}ms`);
+          io.observe(el);
+          window.setTimeout(() => el.classList.add('is-visible'), 1600);
+        });
+    };
+    tag();
+    const mo = new MutationObserver(tag);
+    const main = document.querySelector('main');
+    if (main) mo.observe(main, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
+  }, []);
 
   const handleOpenGallery = (item: TourItem | FlatItem | TransportItem, category: ServiceCategory) => {
     setActiveGalleryItem({ item, category });
@@ -161,14 +193,14 @@ function LuxorVipContent() {
   };
 
   const handleScrollToPlanner = () => {
-    const el = document.getElementById('planner');
+    const el = document.getElementById('plan-journey');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#101D2B] text-stone-100 selection:bg-[#D6AD60] selection:text-stone-950 font-sans antialiased">
+    <><IntroSplash /><div className="min-h-screen bg-[#101D2B] text-stone-100 selection:bg-[#D6AD60] selection:text-stone-950 font-sans antialiased">
       {/* Top Navigation with 8-language switcher, currency, audio, and booking links */}
       <Navbar
         currentCurrency={currency}
@@ -200,6 +232,8 @@ function LuxorVipContent() {
           onOpenGallery={handleOpenGallery}
         />
 
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
         {/* 02. Flats & Nilefront Villas */}
         <FlatsSection
           currentCurrency={currency}
@@ -209,6 +243,8 @@ function LuxorVipContent() {
           onOpenGallery={handleOpenGallery}
         />
 
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
         {/* 03. VIP Tourism Transport */}
         <TransportSection
           currentCurrency={currency}
@@ -216,30 +252,41 @@ function LuxorVipContent() {
           onOpenGallery={handleOpenGallery}
         />
 
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
         {/* 04. Interactive Nile Banks Guide (East vs West) */}
         <InteractiveNileBanks />
 
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
         {/* 04.5. Interactive Historical Timeline Component */}
         <HistoricalTimeline
           onSelectLandmarkForBooking={handleSelectTimelineLandmark}
         />
 
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
         {/* 05. 360° Sunrise Balloon Flight Simulator */}
         <VirtualBalloonExperience
           onBookBalloon={handleBookBalloonDirect}
         />
 
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
         {/* 06. Custom Concierge Itinerary Planner */}
         <CustomConciergePlanner
           currentCurrency={currency}
           onOpenBookingModalWithCustom={handleCustomPlanBooking}
         />
 
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
         {/* 07. Social Proof, Verified Reviews & FAQs */}
         <TestimonialsAndFaq />
         </Suspense>
       </main>
 
+      <Suspense fallback={null}><PlanJourneyBox currentCurrency={currency} onQuickBook={handleQuickBook} onOpenVoiceSearch={() => setIsVoiceSearchOpen(true)} /></Suspense>
       {/* Footer with Legal Policies and Operational Access */}
       <Suspense fallback={null}>
       <Footer
@@ -254,37 +301,37 @@ function LuxorVipContent() {
       />
 
       {/* Flagship Multilingual AI Concierge with Voice: "Nefertari" */}
-      <Suspense fallback={null}>
+      {isNefertariOpen && (<Suspense fallback={null}>
       <NefertariConcierge
         isOpen={isNefertariOpen}
         onClose={() => setIsNefertariOpen(false)}
         onTriggerBooking={handleNefertariTriggerBooking}
       />
-      </Suspense>
+      </Suspense>)}
 
       {/* Administrative Operations Dashboard */}
-      <Suspense fallback={null}>
+      {isAdminOpen && (<Suspense fallback={null}>
       <AdminDashboard
         isOpen={isAdminOpen}
         onClose={() => setIsAdminOpen(false)}
       />
-      </Suspense>
+      </Suspense>)}
 
       {/* Customer Booking Lookup: "My Bookings" */}
-      <Suspense fallback={null}>
+      {isMyBookingsOpen && (<Suspense fallback={null}>
       <MyBookingsModal
         isOpen={isMyBookingsOpen}
         onClose={() => setIsMyBookingsOpen(false)}
       />
-      </Suspense>
+      </Suspense>)}
 
       {/* Legal & Policy Modals */}
-      <Suspense fallback={null}>
+      {activePolicy && (<Suspense fallback={null}>
       <PolicyModal
         type={activePolicy}
         onClose={() => setActivePolicy(null)}
       />
-      </Suspense>
+      </Suspense>)}
 
       {/* International Cookie Consent Banner */}
       <CookieBanner />
@@ -293,7 +340,7 @@ function LuxorVipContent() {
       <JumpUpButton />
 
       {/* Voice-Activated Search Command Feature (SpeechRecognition API) */}
-      <Suspense fallback={null}>
+      {isVoiceSearchOpen && (<Suspense fallback={null}>
       <VoiceSearchModal
         isOpen={isVoiceSearchOpen}
         onClose={() => setIsVoiceSearchOpen(false)}
@@ -309,19 +356,19 @@ function LuxorVipContent() {
         onOpenMyBookings={() => setIsMyBookingsOpen(true)}
         onOpenLoyalty={() => setIsLoyaltyOpen(true)}
       />
-      </Suspense>
+      </Suspense>)}
 
       {/* Luxor Points Royal Club Loyalty Modal */}
-      <Suspense fallback={null}>
+      {isLoyaltyOpen && (<Suspense fallback={null}>
       <LuxorPointsModal
         isOpen={isLoyaltyOpen}
         onClose={() => setIsLoyaltyOpen(false)}
         onOpenBooking={handleOpenGeneralBooking}
       />
-      </Suspense>
+      </Suspense>)}
 
       {/* Immersive Full-Screen Lightbox Image Gallery */}
-      <Suspense fallback={null}>
+      {activeGalleryItem && (<Suspense fallback={null}>
       <LightboxGalleryModal
         isOpen={!!activeGalleryItem}
         item={activeGalleryItem?.item || null}
@@ -329,10 +376,10 @@ function LuxorVipContent() {
         onClose={() => setActiveGalleryItem(null)}
         onBookItem={handleBookFromGallery}
       />
-      </Suspense>
+      </Suspense>)}
 
       {/* Interactive Online Booking Modal & Pass Generator */}
-      <Suspense fallback={null}>
+      {isBookingOpen && (<Suspense fallback={null}>
       <BookingModal
         isOpen={isBookingOpen}
         onClose={() => setIsBookingOpen(false)}
@@ -342,8 +389,8 @@ function LuxorVipContent() {
         customSummary={customSummary}
         customEstimatedPriceUSD={customPriceUSD}
       />
-      </Suspense>
-    </div>
+      </Suspense>)}
+    </div></>
   );
 }
 

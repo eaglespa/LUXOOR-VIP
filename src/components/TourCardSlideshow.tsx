@@ -61,7 +61,7 @@ export const TourCardSlideshow: React.FC<TourCardSlideshowProps> = ({
           onClick={() => onOpenGallery?.(tour, 'tours')}
           title="Click to open full high-resolution trip gallery and details"
         >
-          {images.map((imgUrl, i) => (
+          {images.map((imgUrl, i) => (i === currentIndex || i === (currentIndex + 1) % images.length) ? (
             <img
               key={imgUrl}
               src={imgUrl}
@@ -71,10 +71,10 @@ export const TourCardSlideshow: React.FC<TourCardSlideshowProps> = ({
                   ? 'opacity-100 scale-100 brightness-[0.93] contrast-[1.05]'
                   : 'opacity-0 scale-105 pointer-events-none'
               }`}
-              loading={i === 0 ? 'eager' : 'lazy'}
+              loading="lazy"
               decoding="async"
             />
-          ))}
+          ) : null)}
           {/* Subtle bottom gradient overlay for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-[#142334] via-[#142334]/25 to-transparent pointer-events-none" />
         </div>
@@ -109,9 +109,9 @@ export const TourCardSlideshow: React.FC<TourCardSlideshowProps> = ({
 
       {/* Top Left: Signature Experience Badge */}
       {tour.badge && (
-        <div className="absolute top-3 start-3 bg-[#0A0B0E]/85 backdrop-blur-md border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider flex items-center gap-1 shadow z-20">
+        <div className="absolute top-3 start-3 bg-[#0A0B0E]/85 backdrop-blur-md border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-semibold px-2.5 py-1 rounded-md uppercase tracking-wider flex items-center gap-1 shadow z-20 max-w-[55%]">
           <Sparkles className="w-3 h-3 text-[#D4AF37]" />
-          <span>{tour.badge}</span>
+          <span className="truncate">{tour.badge}</span>
         </div>
       )}
 
@@ -131,7 +131,7 @@ export const TourCardSlideshow: React.FC<TourCardSlideshowProps> = ({
 
       {/* Bottom Center: Pagination Dots for Slideshow */}
       {hasMultipleImages && (
-        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1 z-20 px-2 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 pointer-events-auto max-w-[190px] overflow-x-auto scrollbar-none">
+        <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 hidden sm:flex items-center gap-1 z-20 px-2 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 pointer-events-auto max-w-[190px] overflow-x-auto scrollbar-none">
           {images.map((_, i) => (
             <button
               key={i}
