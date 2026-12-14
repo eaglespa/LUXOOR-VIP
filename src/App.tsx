@@ -223,6 +223,9 @@ function LuxorVipContent() {
           onOpenVoiceSearch={() => setIsVoiceSearchOpen(true)}
         />
 
+        {/* Plan Your Journey — original place, directly under hero (order 7 undone) */}
+        <PlanJourneyBox currentCurrency={currency} onQuickBook={handleQuickBook} onOpenVoiceSearch={() => setIsVoiceSearchOpen(true)} />
+
         {/* Below-fold sections are code-split: they load after the hero paints. */}
         {/* 01. Tours & Hot Air Balloon */}
         <ToursSection
@@ -270,7 +273,6 @@ function LuxorVipContent() {
         <TestimonialsAndFaq />
       </main>
 
-      <PlanJourneyBox currentCurrency={currency} onQuickBook={handleQuickBook} onOpenVoiceSearch={() => setIsVoiceSearchOpen(true)} />
       {/* Footer with Legal Policies and Operational Access */}
       <Footer
         onOpenPolicy={(type) => setActivePolicy(type)}
